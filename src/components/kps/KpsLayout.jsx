@@ -854,18 +854,43 @@ function PrivateEventsPage() {
   )
 }
 
+const CATERING_MENU_PDF = '/kps/catering-menu.pdf'
+
 function CateringPage() {
   return (
-    <InquiryPage
-      eyebrow="KP's To Go"
-      title="Catering"
-      subtitle="Office lunches, client meetings, and celebrations — KP's comfort classics delivered and set up wherever you gather."
-      blurb="Drop-off and full-service catering for groups of every size. Crowd-favorite spreads, breakfast to dinner, made from scratch and ready to impress."
-      photos={['/kps/catering-breakfast.jpg', '/kps/catering-party.jpg', '/kps/food-cobb.jpg']}
-      slot={1}
-      subject="Catering Inquiry"
-      successMsg="Your catering inquiry has been sent. We'll be in touch shortly to build your order."
-    />
+    <>
+      <PageHero eyebrow="KP's To Go" title="Catering"
+        subtitle="Office lunches, client meetings, and celebrations. KP's comfort classics delivered and set up wherever you gather." />
+
+      {/* Catering menu */}
+      <div style={{ maxWidth:860, margin:'0 auto', padding:'52px 24px 16px', textAlign:'center' }}>
+        <div style={{ ...EYEBROW_STYLE, marginBottom:14 }}>The Catering Menu</div>
+        <p style={{ fontFamily:'Georgia,serif', fontSize:15, color:NAVY, lineHeight:1.85, opacity:0.9, maxWidth:620, margin:'0 auto 24px' }}>
+          Party bites, build-your-own packages, holiday tables, and boxed office lunches. Drop-off or full service, for groups of every size.
+        </p>
+        <a href={CATERING_MENU_PDF} target="_blank" rel="noreferrer" style={{ ...SOLID_BTN, textDecoration:'none', display:'inline-block' }}
+          onMouseOver={e=>e.currentTarget.style.opacity='0.85'} onMouseOut={e=>e.currentTarget.style.opacity='1'}>
+          View / Download Full Menu
+        </a>
+        <div style={{ marginTop:36, display:'flex', flexDirection:'column', gap:20 }}>
+          {[1,2,3,4].map(n=>(
+            <a key={n} href={CATERING_MENU_PDF} target="_blank" rel="noreferrer" aria-label={`Open the full catering menu (PDF), page ${n}`} style={{ display:'block' }}>
+              <img src={`/kps/catering-menu-pg-${n}.jpg`} alt={`KP's Kitchen catering menu, page ${n}`} loading="lazy"
+                style={{ display:'block', width:'100%', height:'auto', border:`1px solid ${BORDER}`, boxShadow:'0 10px 36px rgba(0,0,0,0.10)' }}/>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {/* Request a quote */}
+      <div style={{ maxWidth:620, margin:'0 auto', padding:'44px 24px 88px' }}>
+        <div style={{ ...EYEBROW_STYLE, marginBottom:10, textAlign:'center' }}>Request a Quote</div>
+        <p style={{ fontFamily:'Georgia,serif', fontSize:13, color:MUTED, fontStyle:'italic', marginBottom:28, lineHeight:1.6, textAlign:'center' }}>
+          Send us your date, guest count, and what you have in mind, and our team will build your order. You can also email <a href={`mailto:${MEMORIAL.email}`} style={{ color:NAVY }}>{MEMORIAL.email}</a> directly.
+        </p>
+        <InquiryForm subject="Catering Inquiry" successMsg="Your catering inquiry has been sent. We'll be in touch shortly to build your order."/>
+      </div>
+    </>
   )
 }
 
