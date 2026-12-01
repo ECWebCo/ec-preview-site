@@ -1138,13 +1138,11 @@ function KpsStickyBar() {
   )
 }
 
-// ─── Thanksgiving 2026 Take-Home Feast Promo ──────────────────
-// Shows the client's flyer (public/kps/thanksgiving-2026-menu.jpg, rendered
-// from their PDF). Auto-shows once per session through pickup day
-// (Nov 25, 2026), then self-expires. PDF: thanksgiving-2026-menu.pdf.
-const THX_PDF = '/kps/thanksgiving-2026-menu.pdf'
-
-function ThanksgivingPopup({ onClose }) {
+// ─── Holiday Gift Card Bonus Promo ────────────────────────────
+// Shows the client's holiday gift card flyer (public/kps/holiday-giftcard-2026.jpg).
+// Auto-shows once per session through the holidays, then self-expires
+// (see the date gate in KpsLayout).
+function HolidayGiftCardPopup({ onClose }) {
   useEffect(() => {
     document.body.style.overflow = 'hidden'
     const onKey = e => { if (e.key === 'Escape') onClose() }
@@ -1159,23 +1157,16 @@ function ThanksgivingPopup({ onClose }) {
         <button aria-label="Close" onClick={onClose}
           style={{ position:'absolute', top:6, right:8, zIndex:1, background:'#fff', border:'none', borderRadius:'50%', color:NAVY, fontSize:18, lineHeight:1, cursor:'pointer', padding:8, boxShadow:'0 2px 10px rgba(0,0,0,0.15)' }}>✕</button>
 
-        {/* The client's flyer — opens the PDF */}
-        <a href={THX_PDF} target="_blank" rel="noreferrer" aria-label="Open the Thanksgiving Take-Home Feast menu (PDF)">
-          <img src="/kps/thanksgiving-2026-menu.jpg"
-            alt="KP's Kitchen Thanksgiving Take-Home Feast 2026 — $185 plus tax, serves 4: turkey & dressing, cranberry sauce & gravy, green beans, squash casserole, cauliflower & sweet potato salad, rolls, pumpkin pie. Call 713-677-0921 to pre-order by November 19; pickup Wednesday, November 25, 11 AM to 4 PM."
-            style={{ display:'block', width:'100%', height:'auto' }}/>
-        </a>
+        {/* The client's holiday gift card flyer */}
+        <img src="/kps/holiday-giftcard-2026.jpg"
+          alt="KP's Kitchen Holiday Gift Card Bonus. Buy a $50 gift card and receive $10 free. Buy a $100 gift card and receive $25 free."
+          style={{ display:'block', width:'100%', height:'auto' }}/>
 
         {/* Actions */}
         <div style={{ display:'flex', gap:12, justifyContent:'center', alignItems:'center', flexWrap:'wrap', padding:'16px 24px 22px', borderTop:`1px solid ${BORDER}` }}>
           <a href="tel:7136770921" style={{ ...SOLID_BTN, textDecoration:'none' }}
             onMouseOver={e=>e.currentTarget.style.opacity='0.85'} onMouseOut={e=>e.currentTarget.style.opacity='1'}>
-            Call to Pre-Order
-          </a>
-          <a href={THX_PDF} target="_blank" rel="noreferrer" style={{ ...PILL_BTN, textDecoration:'none' }}
-            onMouseOver={e=>{e.currentTarget.style.background=NAVY;e.currentTarget.style.color='#fff'}}
-            onMouseOut={e=>{e.currentTarget.style.background='none';e.currentTarget.style.color=NAVY}}>
-            View the Menu
+            Call to Purchase
           </a>
         </div>
       </div>
@@ -1208,14 +1199,14 @@ export default function KpsLayout() {
   useEffect(() => { document.title = page.title }, [page])
   useEffect(() => { window.scrollTo(0, 0) }, [route])
 
-  // Auto-show the Thanksgiving promo after 2s, once per session.
-  // Self-expires after pickup day (Nov 25, 2026).
+  // Auto-show the holiday gift card promo after 2s, once per session.
+  // Self-expires after Dec 31, 2026.
   useEffect(() => {
-    if (new Date() > new Date(2026, 10, 25, 23, 59, 59)) return
-    if (sessionStorage.getItem('kps-promo-thx26-seen')) return
+    if (new Date() > new Date(2026, 11, 31, 23, 59, 59)) return
+    if (sessionStorage.getItem('kps-promo-giftcard26-seen')) return
     const t = setTimeout(() => {
       setPromoOpen(true)
-      sessionStorage.setItem('kps-promo-thx26-seen', '1')
+      sessionStorage.setItem('kps-promo-giftcard26-seen', '1')
     }, 2000)
     return () => clearTimeout(t)
   }, [])
@@ -1234,7 +1225,7 @@ export default function KpsLayout() {
       {page.render()}
       <KpsFooter />
       <KpsStickyBar />
-      {promoOpen && <ThanksgivingPopup onClose={()=>setPromoOpen(false)} />}
+      {promoOpen && <HolidayGiftCardPopup onClose={()=>setPromoOpen(false)} />}
 
       <style>{`
         @keyframes kpsFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
