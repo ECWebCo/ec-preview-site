@@ -1164,9 +1164,9 @@ function HolidayGiftCardPopup({ onClose }) {
 
         {/* Actions */}
         <div style={{ display:'flex', gap:12, justifyContent:'center', alignItems:'center', flexWrap:'wrap', padding:'16px 24px 22px', borderTop:`1px solid ${BORDER}` }}>
-          <a href="tel:7136770921" style={{ ...SOLID_BTN, textDecoration:'none' }}
+          <a href="https://gifts.kps-kitchen.com" target="_blank" rel="noreferrer" style={{ ...SOLID_BTN, textDecoration:'none' }}
             onMouseOver={e=>e.currentTarget.style.opacity='0.85'} onMouseOut={e=>e.currentTarget.style.opacity='1'}>
-            Call to Purchase
+            Buy a Gift Card
           </a>
         </div>
       </div>
