@@ -713,12 +713,62 @@ function HomePage() {
 // INTERIOR PAGES
 // ══════════════════════════════════════════════════════════════
 
+// ─── Holiday Prime Rib take-home (seasonal, auto-expiring) ─────
+const HOLIDAY_PACKAGES = [
+  { name:'Holiday Feast for 4', price:'$295', desc:'Seasoned, ready-to-cook prime rib with au jus, horseradish cream and cooking instructions. Includes chipotle-pimento cheese dip, Caesar salad, mashed potatoes, crispy Brussels sprouts, dinner rolls and brioche bread pudding.' },
+  { name:'Holiday Feast for 8', price:'$575', desc:'The same feast, sized for a bigger table.' },
+  { name:'NYE for Two', price:'$159', desc:"Ready-to-cook prime rib dinner for two with your choice of 2 sides. New Year's Eve pickup only." },
+]
+
+function HolidayTakeHome() {
+  const now = new Date()
+  if (now > new Date(2026, 11, 27, 23, 59, 59)) return null        // whole section down after Sun 12/27
+  const showChristmas = now <= new Date(2026, 11, 20, 23, 59, 59)  // Christmas dates down after Sun 12/20
+  const mapHref = `https://maps.google.com?q=${encodeURIComponent('8412 Katy Freeway #350, Houston, TX 77024')}`
+  return (
+    <div style={{ border:`1px solid ${BORDER}`, background:WARM, padding:'36px 28px', marginBottom:56 }}>
+      <div style={{ ...EYEBROW_STYLE, color:GOLD, textAlign:'center' }}>Christmas Eve Take-Home Package</div>
+      <h2 style={{ ...H2_STYLE, textAlign:'center', marginBottom:10 }}>Holiday Prime Rib, Ready to Cook at Home</h2>
+      <p style={{ fontFamily:'Georgia,serif', fontSize:16, fontStyle:'italic', color:MUTED, textAlign:'center', lineHeight:1.5, marginBottom:28 }}>We do the prep. You roast it, carve it and take the credit.</p>
+
+      <div style={{ display:'grid', gap:14, marginBottom:28 }}>
+        {HOLIDAY_PACKAGES.map((p,i)=>(
+          <div key={i} style={{ background:'#fff', border:`1px solid ${BORDER}`, padding:'18px 20px' }}>
+            <div style={{ display:'flex', justifyContent:'space-between', alignItems:'baseline', gap:12, marginBottom:6 }}>
+              <span style={{ fontFamily:'Playfair Display,serif', fontSize:20, fontStyle:'italic', color:NAVY }}>{p.name}</span>
+              <span style={{ fontFamily:'DM Sans', fontSize:15, fontWeight:700, letterSpacing:'1px', color:GOLD, whiteSpace:'nowrap' }}>{p.price}</span>
+            </div>
+            <p style={{ fontFamily:'Georgia,serif', fontSize:14, color:MUTED, lineHeight:1.6, margin:0 }}>{p.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ textAlign:'center', fontFamily:'DM Sans', fontSize:13, color:NAVY, lineHeight:1.9, marginBottom:24 }}>
+        {showChristmas && <div><strong style={{ letterSpacing:'0.5px' }}>Christmas:</strong> order by Sunday 12/20. Pickup Wednesday 12/23 or Thursday 12/24.</div>}
+        <div><strong style={{ letterSpacing:'0.5px' }}>New Year&rsquo;s Eve:</strong> order by Sunday 12/27. Pickup Thursday 12/31.</div>
+      </div>
+
+      <div style={{ textAlign:'center' }}>
+        <a href={`tel:${MEMORIAL.phone}`} style={{ ...SOLID_BTN, display:'inline-block', textDecoration:'none' }}
+          onMouseOver={e=>e.currentTarget.style.opacity=0.85} onMouseOut={e=>e.currentTarget.style.opacity=1}>
+          Call {MEMORIAL.phone} to Order
+        </a>
+        <p style={{ fontFamily:'Georgia,serif', fontSize:13, fontStyle:'italic', color:MUTED, marginTop:14, marginBottom:4 }}>Quantities are limited.</p>
+        <p style={{ fontFamily:'Georgia,serif', fontSize:13, color:MUTED, margin:0 }}>
+          Pickup at KP&rsquo;s Kitchen, <a href={mapHref} target="_blank" rel="noreferrer" style={{ color:NAVY, textDecoration:'underline' }}>8412 Katy Freeway #350, Houston, TX 77024</a>
+        </p>
+      </div>
+    </div>
+  )
+}
+
 function MenuPage() {
   return (
     <>
       <PageHero eyebrow="KP's Kitchen" title="Our Menu"
         subtitle="Scratch-made American comfort classics, served all week in Memorial." />
       <div style={{ maxWidth:720, margin:'0 auto', padding:'64px 24px 88px' }}>
+        <HolidayTakeHome/>
         {MEMORIAL_MENU.map((s,i)=>(
           <div key={i} style={{ marginBottom:56 }}>
             <h2 style={{ ...H2_STYLE, textAlign:'center', marginBottom:s.note?6:22 }}>{s.name}</h2>
